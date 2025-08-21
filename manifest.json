@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "TestLocatorX",
+  "version": "3.0.0",
+  "description": "Quick, Robust & AI-Healed locator generation for web elements",
+  
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  
+  "host_permissions": [
+    "*://*/*",
+    "file://*/*"
+  ],
+  
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TestLocatorX - Element Locator Generator"
+  },
+  
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+
+  "web_accessible_resources": [
+    {
+      "resources": ["content.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

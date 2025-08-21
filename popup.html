@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TestLocatorX</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- Header -->
+  <div class="popup-header">
+    <div class="header-left">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="white"/>
+          <path d="M2 17L12 22L22 17" fill="white"/>
+          <path d="M2 12L12 17L22 12" fill="white"/>
+        </svg>
+        <span class="title">TestLocatorX</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Status Banner -->
+  <div class="status-banner" id="statusBanner">
+    <div class="status-dot" id="statusDot"></div>
+    <span class="status-text" id="statusText">Content script kontrol ediliyor...</span>
+  </div>
+
+  <!-- Mode Toggles -->
+  <div class="mode-toggles">
+    <div class="toggle-item">
+      <label class="toggle-label">
+        <input type="checkbox" id="hoverMode" class="toggle-input">
+        <span class="toggle-slider"></span>
+        <span class="toggle-text">Hover Mode</span>
+      </label>
+      <p class="toggle-description">Element üzerine gelince panel açılır</p>
+    </div>
+
+    <div class="toggle-item">
+      <label class="toggle-label">
+        <input type="checkbox" id="clickMode" class="toggle-input">
+        <span class="toggle-slider"></span>
+        <span class="toggle-text">Click Mode</span>
+      </label>
+      <p class="toggle-description">Elemente tıklayınca panel açılır</p>
+    </div>
+  </div>
+
+  <!-- Main Action Button -->
+  <div class="main-action">
+    <button class="dashboard-btn" id="dashboardBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <path d="M3 3H10V10H3V3Z" fill="white"/>
+        <path d="M14 3H21V10H14V3Z" fill="white"/>
+        <path d="M3 14H10V21H3V14Z" fill="white"/>
+        <path d="M14 14H21V21H14V14Z" fill="white"/>
+      </svg>
+      Dashboard Aç
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <div class="popup-footer">
+    <!-- Footer boş -->
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

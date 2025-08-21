@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TestLocatorX AI - Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Üst Header -->
+        <div class="dashboard-header">
+            <div class="header-left">
+                <h1 class="logo">TestLocatorX AI</h1>
+            </div>
+            
+            <div class="header-center">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Selector, host, not ara...">
+                    <button class="search-btn">🔍</button>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <button class="btn btn-outline" id="import-btn">
+                    <span>İçe Aktar</span>
+                </button>
+                
+                <div class="export-dropdown">
+                    <button class="btn btn-primary" id="export-btn">
+                        <span> Dışa Aktar</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="export-menu" id="export-menu">
+                        <button class="export-option" data-export="all">Tümünü Dışa Aktar</button>
+                        <button class="export-option" data-export="filtered">Filtrelenmişleri Dışa Aktar</button>
+                        <button class="export-option" data-export="selected">Seçilenleri Dışa Aktar</button>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" id="refresh-btn">
+                    <span>Yenile</span>
+                </button>
+                
+                <button class="help-btn" id="help-btn" title="Dashboard Yardımı">
+                    ?
+                </button>
+            </div>
+        </div>
+
+        <!-- Özet Kartlar (Metrikler) -->
+        <div class="metrics-section">
+            <div class="metric-card">
+                <div class="metric-header">
+                    <h3 class="metric-title">Toplam Kayıt</h3>
+                    <div class="info-icon" data-tooltip="Sistemde bugüne kadar oluşturulan locator sayısı.">?</div>
+                </div>
+                <div class="metric-value" id="total-records">0</div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-header">
+                    <h3 class="metric-title">Son 7 Gün</h3>
+                    <div class="info-icon" data-tooltip="Son 7 gün içerisinde tespit edilen yeni locator kayıtları.">?</div>
+                </div>
+                <div class="metric-value" id="last-7-days">0</div>
+                <div class="metric-change" id="last-7-days-change">+0</div>
+            </div>
+        </div>
+        
+        <!-- Risk & Confidence Dağılımları -->
+        <div class="distributions-section">
+            <div class="distribution-card">
+                <h3 class="distribution-title">
+                    Risk Dağılımı
+                    <div class="info-icon" data-tooltip="Locator'ların DOM değişikliklerine karşı kırılma riski seviyeleri.">?</div>
+                </h3>
+                <div class="distribution-item">
+                    <span class="distribution-label">
+                        <span class="risk-indicator risk-low">🟢</span>
+                        Düşük
+                    </span>
+                    <span class="distribution-count" id="risk-low-count">0 <span class="percentage">(0%)</span></span>
+                </div>
+                <div class="distribution-item">
+                    <span class="distribution-label">
+                        <span class="risk-indicator risk-medium">🟠</span>
+                        Orta
+                    </span>
+                    <span class="distribution-count" id="risk-medium-count">0 <span class="percentage">(0%)</span></span>
+                </div>
+                <div class="distribution-item">
+                    <span class="distribution-label">
+                        <span class="risk-indicator risk-high">🔴</span>
+                        Yüksek
+                    </span>
+                    <span class="distribution-count" id="risk-high-count">0 <span class="percentage">(0%)</span></span>
+                </div>
+            </div>
+            
+            <div class="distribution-card">
+                <h3 class="distribution-title">
+                    Confidence Dağılımı
+                    <div class="info-icon" data-tooltip="ML modelinin locator'lar için güven seviyesi dağılımı.">?</div>
+                </h3>
+                <div class="distribution-item">
+                    <span class="distribution-label">
+                        <span class="conf-indicator conf-strong">🔵</span>
+                        Güçlü
+                    </span>
+                    <span class="distribution-count" id="conf-strong-count">0 <span class="percentage">(0%)</span></span>
+                </div>
+                <div class="distribution-item">
+                    <span class="distribution-label">
+                        <span class="conf-indicator conf-medium">⚪</span>
+                        Orta
+                    </span>
+                    <span class="distribution-count" id="conf-medium-count">0 <span class="percentage">(0%)</span></span>
+                </div>
+                <div class="distribution-item">
+                    <span class="distribution-label">
+                        <span class="conf-indicator conf-weak">🔴</span>
+                        Zayıf
+                    </span>
+                    <span class="distribution-count" id="conf-weak-count">0 <span class="percentage">(0%)</span></span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Trend Grafik -->
+        <div class="trend-chart-container">
+            <div class="trend-header">
+                <div>
+                    <h3 id="trend-title">Son 7 Gün – Yeni Kayıt (adet)</h3>
+                    <p class="trend-description">Son seçilen tarih aralığındaki yeni kayıt trendi</p>
+                </div>
+                <div class="trend-controls">
+                    <button class="trend-toggle active" data-period="7">7 Gün</button>
+                    <button class="trend-toggle" data-period="30">30 Gün</button>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="trend-chart" width="1200" height="480"></canvas>
+                
+                <!-- Loading State -->
+                <div class="chart-loading" id="chart-loading">
+                    <div class="spinner"></div>
+                    <p>Grafik yükleniyor...</p>
+                </div>
+                
+                <!-- Empty State -->
+                <div class="chart-empty-state" id="chart-empty-state" style="display: none;">
+                    <div class="empty-icon">📊</div>
+                    <h4>Bu aralıkta kayıt yok</h4>
+                    <p>Seçilen tarih aralığında henüz kayıt bulunmuyor.</p>
+                    <button class="btn btn-outline" onclick="dashboard.extendDateRange()">Tarih Aralığını Genişlet</button>
+                </div>
+                
+                <!-- Error State -->
+                <div class="chart-error-state" id="chart-error-state" style="display: none;">
+                    <div class="error-icon">⚠️</div>
+                    <h4>Veri getirilemedi</h4>
+                    <p>Grafik verileri yüklenirken bir hata oluştu.</p>
+                    <button class="btn btn-outline" onclick="dashboard.retryChart()">Yeniden Dene</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Locator Kayıtları Tablosu -->
+        <div class="table-section">
+            <div class="table-header">
+                <h2 class="table-title">Locator Kayıtları</h2>
+                <div class="table-actions">
+                    <button class="btn btn-primary" id="filter-toggle">
+                        <span> Filtreler</span>
+                    </button>
+                    <button class="btn btn-danger" id="delete-selected">
+                        <span> Sil</span>
+                    </button>
+                    <button class="btn btn-outline" id="refresh-test-data" title="Test verilerini yenile">
+                        <span>🔄 Test Verilerini Yenile</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Toplu İşlemler -->
+            <div id="bulk-operations" class="bulk-operations" style="display: none;">
+                <div class="bulk-info">
+                    <span id="selected-count">0 kayıt seçildi</span>
+                </div>
+                <div class="bulk-actions">
+                    <button class="btn btn-secondary btn-sm" id="bulk-copy" disabled>
+                        📋 Toplu Kopyala
+                    </button>
+                    <button class="btn btn-danger btn-sm" id="bulk-delete" disabled>
+                        🗑️ Toplu Sil
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Filtre Panel (Gizli) -->
+            <div class="filter-panel" id="filter-panel" style="display: none;">
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label>Host</label>
+                        <select id="host-filter">
+                            <option value="">Tüm siteler</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Başlangıç Tarihi</label>
+                        <input type="date" id="date-from">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Bitiş Tarihi</label>
+                        <input type="date" id="date-to">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Mode</label>
+                        <select id="mode-filter">
+                            <option value="">Tüm modlar</option>
+                            <option value="Quick">Quick</option>
+                            <option value="Robust">Robust</option>
+                            <option value="AI-Healed">AI-Healed</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Risk</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" value="düşük"> Düşük</label>
+                            <label><input type="checkbox" value="orta"> Orta</label>
+                            <label><input type="checkbox" value="yüksek"> Yüksek</label>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Confidence</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" value="güçlü"> Güçlü</label>
+                            <label><input type="checkbox" value="orta"> Orta</label>
+                            <label><input type="checkbox" value="zayıf"> Zayıf</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="filter-actions">
+                    <button class="btn btn-primary" id="apply-filters">Uygula</button>
+                    <button class="btn btn-secondary" id="clear-filters">Temizle</button>
+                </div>
+            </div>
+
+            <table class="data-table" id="data-table">
+                <thead>
+                    <tr>
+                        <th style="width: 48px;">
+                            <input type="checkbox" id="select-all">
+                        </th>
+                        <th style="width: 120px;">Tarih-Saat</th>
+                        <th style="width: 100px;">Site/Host</th>
+                        <th style="width: 80px;">Mode</th>
+                        <th style="width: 300px;">Selector</th>
+                        <th style="width: 180px;">Risk & Confidence</th>
+                        <th style="width: 80px; text-align: right;">MatchCount</th>
+                        <th style="width: 160px;">Aksiyonlar</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <tr id="empty-message" style="display: none;">
+                        <td colspan="8" style="text-align: center; padding: 40px; color: #64748b;">
+                            <div style="font-size: 18px; margin-bottom: 8px;">Henüz kayıt bulunmuyor</div>
+                            <div style="font-size: 14px;">Panelden locator kopyaladığınızda burada göreceksiniz</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination" style="display: none;">
+                <div class="pagination-info" id="pagination-info">
+                    1-10 / 0 kayıt gösteriliyor
+                </div>
+                <div class="pagination-controls">
+                    <button class="pagination-btn" id="prev-page">← Önceki</button>
+                    <div class="page-numbers" id="page-numbers">
+                        <!-- Page buttons will be inserted here -->
+                    </div>
+                    <button class="pagination-btn" id="next-page">Sonraki →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- External JavaScript dosyası -->
+    <script src="dashboard.js"></script>
+</body>
+</html>

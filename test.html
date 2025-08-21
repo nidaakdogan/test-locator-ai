@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TestLocatorX – Test Sayfası</title>
+  <style>
+    /* ====== Demo sayfasını izole et (panelle çakışmasın) ====== */
+    #demo, #demo * { box-sizing: border-box; }
+    #demo {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --ink: #0b1220;
+      --muted: #6b7380;
+      --line: #e9edf3;
+      --accent: #26c6da;
+      --btn-blue: #4ea6ff;
+      --btn-yellow: #ffb43a;
+      --btn-red: #f56a6a;
+      --btn-green: #61d4a3;
+      --pill-blue: #3b63ff;
+      --pill-green: #1f9a68;
+      --pill-purple: #6a55d5;
+      --card-width: 920px;
+      --hero-width: 1120px;
+
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      min-height: 100dvh;
+      padding-bottom: 64px;
+    }
+
+    /* Layout helpers */
+    #demo .container { 
+      max-width: 1300px; 
+      margin: 0 auto; 
+      padding: 0 20px; 
+    }
+    
+    #demo .card {
+      width: min(95%, var(--card-width));
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      padding: 32px;
+    }
+    
+    #demo .hero-card {
+      width: 1200px;
+      margin: 0 auto 32px auto;
+      background: linear-gradient(135deg, #f0f9ff 0%, #fef3c7 50%, #fce7f3 100%);
+      border: none;
+      border-radius: 18px;
+      padding: 56px;
+      box-shadow: 0 8px 24px rgba(16, 24, 40, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 240px;
+    }
+    
+    #demo .section-card {
+      width: min(95%, var(--card-width));
+      margin: 0 auto 32px auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    /* ====== HERO BÖLÜMÜ ====== */
+    #demo .hero { 
+      padding: 48px 32px; 
+      margin: 0 0 24px; 
+      text-align: center;
+    }
+    
+    #demo .hero h1 {
+      font-size: clamp(40px, 5vw, 48px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+      color: #000000;
+    }
+    
+    #demo .hero p {
+      font-size: 16px;
+      color: #374151;
+      margin: 0 0 32px;
+      line-height: 1.6;
+    }
+    
+    #demo .pill-row { 
+      display: flex; 
+      gap: 16px; 
+      justify-content: center; 
+      flex-wrap: wrap; 
+    }
+    
+    #demo .pill {
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      transition: all 150ms ease;
+    }
+    
+    #demo .pill.blue { 
+      background: #dbeafe; 
+      color: #1e40af; 
+    }
+    
+    #demo .pill.green { 
+      background: #d1fae5; 
+      color: #065f46; 
+    }
+    
+    #demo .pill.purple { 
+      background: #e9d5ff; 
+      color: #7c3aed; 
+    }
+
+    /* ====== Section başlıkları ====== */
+    #demo .section { margin: 0; }
+    #demo .section h2 {
+      text-align: center; 
+      margin: 0 0 16px;
+      font-size: clamp(24px, 2.8vw, 32px);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    
+    #demo .underline {
+      width: 120px; 
+      height: 4px; 
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), #53e0c6);
+      margin: 0 auto 24px;
+    }
+
+    /* ====== Buton şeridi ====== */
+    #demo .btn-row { 
+      display: flex; 
+      gap: 20px; 
+      justify-content: center; 
+      padding: 0;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    
+    #demo .btn {
+      height: 48px; 
+      padding: 0 24px; 
+      border-radius: 14px; 
+      border: 0;
+      color: #fff; 
+      font-weight: 600; 
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+      transition: all 150ms ease;
+      min-width: 140px;
+    }
+    
+    #demo .btn:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+    
+    #demo .btn:active { 
+      transform: translateY(1px) scale(1.01); 
+    }
+    
+    #demo .btn.green { background: var(--btn-green); }
+    #demo .btn.blue { background: var(--btn-blue); }
+    #demo .btn.yellow { background: var(--btn-yellow); color: #fff; }
+    #demo .btn.red { background: var(--btn-red); }
+
+    /* ====== Form alanları ====== */
+    #demo .field { 
+      margin: 0 0 24px; 
+    }
+    
+    #demo .form-field {
+      width: 100%;
+      border: 1px solid #e0e6f0; 
+      border-radius: 12px;
+      background: #f7f9fc; 
+      padding: 12px 16px; 
+      font-size: 15px;
+      font-family: inherit;
+      outline: none; 
+      transition: all 150ms ease;
+      box-sizing: border-box;
+      margin-bottom: 16px;
+    }
+    
+    #demo .form-field:focus {
+      border-color: #5b9aff;
+      box-shadow: 0 0 0 3px rgba(92, 154, 255, 0.2);
+      background: #fff;
+    }
+    
+    #demo label { 
+      display: block; 
+      font-weight: 600; 
+      font-size: 14px;
+      margin-bottom: 8px; 
+      color: var(--ink);
+    }
+    
+    #demo textarea { 
+      resize: vertical; 
+      min-height: 140px; 
+    }
+    
+    #demo .submit-row { 
+      display: flex; 
+      justify-content: center; 
+      padding-top: 16px; 
+    }
+    
+    #demo .submit-row .btn {
+      min-width: 160px;
+      height: 52px;
+      font-size: 16px;
+    }
+
+    /* ====== Responsive ====== */
+    @media (min-width: 1440px) {
+      #demo .hero-card {
+        width: min(95%, 1200px);
+      }
+    }
+    
+    @media (max-width: 1024px) and (min-width: 641px) {
+      #demo .hero-card { padding: 32px; }
+      #demo .section-card { padding: 32px; }
+    }
+    
+    @media (max-width: 640px) {
+      #demo .container { padding: 0 16px; }
+      #demo .hero { padding: 20px 20px; }
+      #demo .hero-card { 
+        padding: 32px 20px; 
+        width: min(95%, var(--hero-width));
+      }
+      #demo .section-card { 
+        padding: 20px; 
+        width: min(95%, var(--card-width));
+      }
+      #demo .card { 
+        padding: 20px; 
+        width: min(95%, var(--card-width));
+      }
+      #demo .btn-row { 
+        flex-direction: column; 
+        align-items: center;
+        gap: 16px;
+      }
+      #demo .btn { min-width: 200px; }
+      #demo .pill-row { gap: 8px; }
+      #demo .pill { padding: 8px 14px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="demo">
+    <div class="container">
+      <!-- HERO -->
+      <section class="hero hero-card">
+        <h1>🚀 TestLocatorX AI</h1>
+        <p>Test otomasyonunda locator güvenilirliğini artırın</p>
+      </section>
+
+      <!-- AI Test Elementleri -->
+      <section class="section">
+        <div class="section-card">
+          <h2>AI Test Elementleri</h2>
+          <div class="underline"></div>
+          <div class="btn-row">
+            <button class="btn green" id="btnLogin" data-testid="login-button">Giriş Yap</button>
+            <button class="btn blue" id="btnSubmit" data-testid="submit-form-button">Form Gönder</button>
+            <button class="btn yellow" id="btnSearch" data-testid="search-button">Ara</button>
+            <button class="btn red" id="btnDelete" data-testid="delete-button">Sil</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Form Test Elementleri -->
+      <section class="section">
+        <div class="section-card">
+          <h2>Form Test Elementleri</h2>
+          <div class="underline"></div>
+          <div class="field">
+            <label for="name">Adınız:</label>
+            <input class="form-field" id="name" placeholder="Adınızı girin" data-testid="name-input" />
+          </div>
+          <div class="field">
+            <label for="email">E-posta:</label>
+            <input class="form-field" id="email" type="email" placeholder="E-posta adresinizi girin" data-testid="email-input" />
+          </div>
+          <div class="field">
+            <label for="msg">Mesaj:</label>
+            <textarea class="form-field" id="msg" placeholder="Mesajınızı girin" data-testid="message-input"></textarea>
+          </div>
+          <div class="submit-row">
+            <button class="btn green" id="btnSend" data-testid="submit-button">Gönder</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Dashboard JavaScript -->
+  <script src="dashboard.js"></script>
+  
+  <script>
+    // Test.html için kopyala butonlarını dashboard popup sistemi ile entegre et
+    document.addEventListener('DOMContentLoaded', function() {
+      // Dashboard sistemini başlat
+      const tlxRecords = new TlxRecordSystem();
+      
+      // Test sayfasındaki tüm butonlara kopyala işlevi ekle
+      const testButtons = document.querySelectorAll('#demo button[data-testid], #demo input[data-testid], #demo textarea[data-testid]');
+      
+      testButtons.forEach(element => {
+        element.addEventListener('click', function() {
+          const testId = this.getAttribute('data-testid');
+          const selector = `[data-testid="${testId}"]`;
+          
+          // Sadece console'da log, popup gösterme
+          navigator.clipboard.writeText(selector).then(() => {
+            console.log('[Test HTML] Selector copied:', selector);
+          }).catch(err => {
+            console.error('[Test HTML] Clipboard write failed:', err);
+            // Fallback kopyalama
+            const textArea = document.createElement('textarea');
+            textArea.value = selector;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+            
+            console.log('[Test HTML] Selector copied via fallback:', selector);
+          });
+        });
+      });
+      
+      console.log('[Test HTML] Copy functionality integrated with dashboard popup system');
+    });
+  </script>
+</body>
+</html>
