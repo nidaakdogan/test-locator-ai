@@ -4,33 +4,31 @@ TestLocatorX AI, test otomasyonunda kırılgan locator problemini çözmek için
 
 🚀 Özellikler
 
-AI destekli locator analizi: risk ve güven skorları
+AI destekli locator analizi (Risk & Confidence skorları)
 
 Quick, Robust ve AI-Healed modları
 
-Anlık güncellenen dashboard: toplam kayıt, son 7 gün trendi, risk & confidence dağılımları
+Anlık güncellenen Dashboard (toplam kayıt, son 7 gün trendi)
 
 Hover / Click modlu tarayıcı eklentisi
 
-JSON export & import desteği
+JSON import/export desteği
 
 📊 Dashboard
 
 Toplam kayıt sayısı
 
-Risk ve güven dağılımı
+Risk & Confidence dağılımı
 
-MatchCount takibi
-
-Kayıt detayları (host, selector, tarih, risk, confidence)
+MatchCount ve kayıt detayları (host, selector, tarih, risk, confidence)
 
 🛠 Kullanım
 
-Eklentiyi aç, Hover veya Click mode seç
+Tarayıcı eklentisini aç ve Hover veya Click modu seç.
 
-İlgili elementi seç ve kaydet
+İlgili elementi seçip kaydet.
 
-Dashboard’dan tüm kayıtlarını ve analizlerini takip et
+Dashboard üzerinden tüm kayıtları ve analizleri takip et.
 
 📌 Yol Haritası
 
@@ -38,4 +36,4 @@ Dashboard’dan tüm kayıtlarını ve analizlerini takip et
 
 Yeni AI modelleri
 
-CI/CD ve framework entegrasyonları
+CI/CD entegrasyonları
